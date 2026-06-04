@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 
 from app.api.cognition import router as cognition_router
+from app.api.domains import router as domains_router
+
 
 app = FastAPI(
         title="Sophia Backend",
@@ -16,3 +18,5 @@ def health():
         "name": "Sophia Backend",
         "status": "online"
     }
+
+app.include_router(domains_router, prefix="/domains", tags=["Domains"])
