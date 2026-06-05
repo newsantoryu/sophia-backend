@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from app.api.cognition import router as cognition_router
 from app.api.domains import router as domains_router
 from app.api.observer import router as observer_router
+from app.api.insights import router as insights_router
 
 app = FastAPI(
         title="Sophia Backend",
@@ -22,3 +23,5 @@ def health():
 app.include_router(domains_router, prefix="/domains", tags=["Domains"])
 
 app.include_router(observer_router, prefix="/observer", tags=["Observer"])
+
+app.include_router(insights_router, prefix="/insights", tags=["Insights"])
